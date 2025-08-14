@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Prediction Report</title>
+</head>
+<body>
+    <h1>Expense Forecast</h1>
+
+    {% if prediction %}
+        <h2>Next Month's Predicted Expense: ₹{{ prediction | round(2) }}</h2>
+        <img src="{{ url_for('static', filename='prediction_plot.png') }}" alt="Prediction Plot">
+    {% else %}
+        <p>Not enough data to generate a prediction.</p>
+    {% endif %}
+
+    <a href="/">← Back to Dashboard</a>
+</body>
+</html>
